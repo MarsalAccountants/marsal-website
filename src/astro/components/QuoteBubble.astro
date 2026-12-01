@@ -1,0 +1,41 @@
+---
+import "../../styles/components/quote-bubble.css";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const hideOn = ["/get-a-quote", "/get-a-quote/thanks"];
+const hidden = hideOn.includes(path);
+---
+
+{!hidden && (
+  <a
+    href="/get-a-quote/"
+    class="quote-bubble"
+    aria-label="Get a quote from Marsal Accountants"
+  >
+    <span class="quote-bubble__icon" aria-hidden="true">
+      <i class="fas fa-file-invoice-dollar"></i>
+    </span>
+    <span class="quote-bubble__label">Get a quote</span>
+  </a>
+)}
+
+<script>
+  function syncCookieOffset() {
+    const banner = document.getElementById("cookie-banner");
+    const visible = !!banner && !banner.classList.contains("cookie-banner--hidden");
+    document.body.classList.toggle("cookie-banner-visible", visible);
+  }
+
+  syncCookieOffset();
+  const banner = document.getElementById("cookie-banner");
+  if (banner) {
+    const observer = new MutationObserver(syncCookieOffset);
+    observer.observe(banner, { attributes: true, attributeFilter: ["class"] });
+  }
+  document.getElementById("cookie-accept")?.addEventListener("click", () => {
+    setTimeout(syncCookieOffset, 50);
+  });
+  document.getElementById("cookie-reject")?.addEventListener("click", () => {
+    setTimeout(syncCookieOffset, 50);
+  });
+</script>
