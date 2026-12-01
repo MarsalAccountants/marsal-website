@@ -1,0 +1,110 @@
+.meet-director {
+  padding: var(--space-2xl, 3rem) 0;
+}
+
+.meet-director__grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .meet-director__grid {
+    grid-template-columns: minmax(240px, 0.9fr) 1.2fr;
+    gap: 2.75rem;
+  }
+}
+
+.meet-director__photo {
+  margin: 0;
+  background: var(--clay-gradient, var(--color-surface));
+  border-radius: var(--radius-clay, 16px);
+  box-shadow: var(--clay-shadow, 0 10px 30px rgba(0, 0, 0, 0.12));
+  overflow: hidden;
+  padding: 0.85rem 0.85rem 1rem;
+}
+
+.meet-director__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(520px, 70vh);
+  object-fit: cover;
+  object-position: center top;
+  border-radius: calc(var(--radius-clay, 16px) - 4px);
+}
+
+.meet-director__photo figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.meet-director__eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.meet-director__copy h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  letter-spacing: -0.02em;
+  color: var(--color-primary);
+  font-family: var(--font-heading, inherit);
+}
+
+.meet-director__copy p {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary, var(--color-text));
+  max-width: 36rem;
+}
+
+.meet-director__copy strong {
+  color: var(--color-text);
+  font-weight: 650;
+}
+
+.meet-director__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.meet-director__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.8rem 1.25rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.meet-director__btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.meet-director__btn--primary:hover {
+  background: var(--color-primary-dark, #246f57);
+  color: #fff;
+}
+
+.meet-director__btn--ghost {
+  border: 1px solid rgba(var(--color-primary-rgb, 45, 143, 111), 0.4);
+  color: var(--color-text);
+}
+
+.meet-director__btn--ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}

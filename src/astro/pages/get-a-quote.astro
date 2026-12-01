@@ -1,0 +1,231 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../../styles/pages/get-a-quote.css";
+
+const thankYouUrl = "https://www.marsalaccountants.co.uk/get-a-quote/thanks/";
+---
+
+<BaseLayout
+  title="Get a Quote | Accountants for Glasgow & Renfrewshire | Marsal Accountants"
+  description="Request a fixed-fee quote from Marsal Accountants — Glasgow & Renfrewshire, based in Paisley. Tell us who the work is for, what you need, and we will reply."
+  theme="resources"
+>
+  <main class="quote-page">
+    <div class="quote-page__intro">
+      <h1>Get a quote</h1>
+      <p>
+        Three short steps. We reply from Marsal Accountants (Paisley office,
+        serving Glasgow &amp; Renfrewshire) — usually within one working day. No
+        obligation.
+      </p>
+      <ul class="quote-trust">
+        <li>Fixed fees where we can</li>
+        <li>Self Assessment from £175</li>
+        <li>
+          Prefer to talk?
+          <a href="tel:+447468641272">07468 641272</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="quote-progress" aria-hidden="true">
+      <div class="quote-progress__step is-active" data-progress="0"></div>
+      <div class="quote-progress__step" data-progress="1"></div>
+      <div class="quote-progress__step" data-progress="2"></div>
+    </div>
+    <p class="quote-progress-label" id="quoteStepLabel">Step 1 of 3</p>
+
+    <form
+      id="quoteForm"
+      class="quote-card"
+      action="https://formsubmit.co/info@marsalaccountants.co.uk"
+      method="POST"
+      novalidate
+    >
+      <input type="hidden" name="_subject" value="New quote request — Marsal Accountants UK" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_next" value={thankYouUrl} />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="_honey" class="quote-honey" tabindex="-1" autocomplete="off" />
+
+      <!-- Step 1: who + what -->
+      <div class="quote-step is-active" data-step="0">
+        <h2>Who is this for, and what do you need?</h2>
+
+        <p class="quote-section-label">Who is this accounting for?</p>
+        <div class="quote-options quote-options--compact">
+          <label class="quote-option"><input type="radio" name="Who is this for?" value="Individual" required /><span>Individual</span></label>
+          <label class="quote-option"><input type="radio" name="Who is this for?" value="Sole trader" /><span>Sole trader / self-employed</span></label>
+          <label class="quote-option"><input type="radio" name="Who is this for?" value="Limited company" /><span>Limited company</span></label>
+          <label class="quote-option"><input type="radio" name="Who is this for?" value="Landlord" /><span>Landlord / property</span></label>
+          <label class="quote-option"><input type="radio" name="Who is this for?" value="Partnership or other" /><span>Partnership or other</span></label>
+        </div>
+
+        <p class="quote-section-label">Which services? (tick all that apply)</p>
+        <div class="quote-options quote-options--compact">
+          <input type="hidden" name="Services needed" id="servicesJoined" value="" />
+          <label class="quote-option"><input type="checkbox" name="service_option" value="Self Assessment" /><span>Self Assessment</span></label>
+          <label class="quote-option"><input type="checkbox" name="service_option" value="Bookkeeping" /><span>Bookkeeping</span></label>
+          <label class="quote-option"><input type="checkbox" name="service_option" value="Payroll" /><span>Payroll</span></label>
+          <label class="quote-option"><input type="checkbox" name="service_option" value="VAT" /><span>VAT</span></label>
+          <label class="quote-option"><input type="checkbox" name="service_option" value="Corporation tax / company accounts" /><span>Company accounts / CT</span></label>
+          <label class="quote-option"><input type="checkbox" name="service_option" value="Property accounts" /><span>Property accounts</span></label>
+          <label class="quote-option"><input type="checkbox" name="service_option" value="Not sure yet" /><span>Not sure — please advise</span></label>
+        </div>
+      </div>
+
+      <!-- Step 2: scoping -->
+      <div class="quote-step" data-step="1">
+        <h2>A bit more so we can price it</h2>
+        <div class="quote-fields">
+          <div class="quote-field">
+            <label for="turnover">Rough annual income / turnover</label>
+            <select id="turnover" name="Annual income or turnover" required>
+              <option value="">Please select</option>
+              <option>Less than £25k</option>
+              <option>£25k–£50k</option>
+              <option>£50k–£100k</option>
+              <option>£100k–£250k</option>
+              <option>£250k+</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="quote-field">
+            <label for="timing">How soon do you need help?</label>
+            <select id="timing" name="How soon?" required>
+              <option value="">Please select</option>
+              <option>ASAP</option>
+              <option>This month</option>
+              <option>Within 3 months</option>
+              <option>Just researching</option>
+            </select>
+          </div>
+          <div class="quote-field">
+            <label for="details">Anything else? (optional)</label>
+            <textarea
+              id="details"
+              name="Additional details"
+              placeholder="e.g. buy-to-let, Xero / MTD, switching accountant, first year of trading…"
+            ></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: contact -->
+      <div class="quote-step" data-step="2">
+        <h2>Where should we send the quote?</h2>
+        <div class="quote-fields">
+          <div class="quote-field">
+            <label for="name">Full name</label>
+            <input id="name" name="Name" type="text" autocomplete="name" required />
+          </div>
+          <div class="quote-field">
+            <label for="email">Email</label>
+            <input id="email" name="Email" type="email" autocomplete="email" required />
+          </div>
+          <div class="quote-field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="Phone" type="tel" autocomplete="tel" required />
+          </div>
+        </div>
+        <p class="quote-note">
+          We only use these details to reply about your quote. See our
+          <a href="/privacy-policy/">Privacy Policy</a>.
+        </p>
+      </div>
+
+      <p class="quote-error" id="quoteError" role="alert">Please complete this step before continuing.</p>
+
+      <div class="quote-actions">
+        <button type="button" class="quote-btn quote-btn--ghost" id="quoteBack" hidden>Back</button>
+        <button type="button" class="quote-btn quote-btn--primary" id="quoteNext">Continue</button>
+        <button type="submit" class="quote-btn quote-btn--primary" id="quoteSubmit" hidden>Send quote request</button>
+      </div>
+    </form>
+  </main>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById("quoteForm");
+  const steps = Array.from(document.querySelectorAll(".quote-step"));
+  const progress = Array.from(document.querySelectorAll(".quote-progress__step"));
+  const nextBtn = document.getElementById("quoteNext");
+  const backBtn = document.getElementById("quoteBack");
+  const submitBtn = document.getElementById("quoteSubmit");
+  const errorEl = document.getElementById("quoteError");
+  const stepLabel = document.getElementById("quoteStepLabel");
+  let current = 0;
+
+  function showStep(index) {
+    current = index;
+    steps.forEach((step, i) => step.classList.toggle("is-active", i === current));
+    progress.forEach((bar, i) => {
+      bar.classList.toggle("is-active", i === current);
+      bar.classList.toggle("is-done", i < current);
+    });
+    if (stepLabel) stepLabel.textContent = `Step ${current + 1} of ${steps.length}`;
+    const last = current === steps.length - 1;
+    if (backBtn) backBtn.hidden = current === 0;
+    if (nextBtn) nextBtn.hidden = last;
+    if (submitBtn) submitBtn.hidden = !last;
+    errorEl.classList.remove("is-visible");
+  }
+
+  function stepValid() {
+    const step = steps[current];
+    if (current === 0) {
+      const who = !!step.querySelector('input[type="radio"]:checked');
+      const services = step.querySelectorAll('input[type="checkbox"]:checked').length > 0;
+      return who && services;
+    }
+    const required = step.querySelectorAll("[required]");
+    for (const field of required) {
+      if (!String(field.value || "").trim()) return false;
+    }
+    return true;
+  }
+
+  nextBtn?.addEventListener("click", () => {
+    if (!stepValid()) {
+      errorEl.classList.add("is-visible");
+      return;
+    }
+    showStep(Math.min(current + 1, steps.length - 1));
+  });
+
+  backBtn?.addEventListener("click", () => {
+    showStep(Math.max(current - 1, 0));
+  });
+
+  form?.addEventListener("change", () => {
+    errorEl.classList.remove("is-visible");
+  });
+
+  form?.addEventListener("submit", (event) => {
+    // Only allow send on the last step — Continue is for earlier steps
+    if (current !== steps.length - 1) {
+      event.preventDefault();
+      if (!stepValid()) {
+        errorEl.classList.add("is-visible");
+        return;
+      }
+      showStep(Math.min(current + 1, steps.length - 1));
+      return;
+    }
+    if (!stepValid()) {
+      event.preventDefault();
+      errorEl.classList.add("is-visible");
+      return;
+    }
+    const joined = document.getElementById("servicesJoined");
+    const picked = Array.from(
+      document.querySelectorAll('input[name="service_option"]:checked')
+    ).map((el) => el.value);
+    if (joined) joined.value = picked.join(", ");
+    document.querySelectorAll('input[name="service_option"]').forEach((el) => {
+      el.disabled = true;
+    });
+  });
+
+  showStep(0);
+</script>
